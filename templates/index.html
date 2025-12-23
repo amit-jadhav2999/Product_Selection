@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Shini Dryer Selector</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+
+        input,
+        select,
+        button {
+            padding: 8px;
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Train Model</h2>
+
+    <form action="/train" method="post">
+        <button type="submit">Train Model</button>
+    </form>
+    <form action="/data" method="get">
+        <button type="submit">View Model Data</button>
+    </form>
+
+
+
+    <h2>Shini Dryer Model Selector</h2>
+
+    <form method="post">
+        <label>Material Type:</label>
+        <select name="material_type">
+            <option>PP</option>
+            <option>ABS</option>
+            <option>Nylon</option>
+            <option>PET</option>
+        </select><br>
+
+        <input name="bulk_density_min" placeholder="Bulk Density Min" required>
+        <input name="bulk_density_max" placeholder="Bulk Density Max" required><br>
+
+        <input name="drying_temp_min_c" placeholder="Min Drying Temp (°C)" required>
+        <input name="drying_temp_max_c" placeholder="Max Drying Temp (°C)" required><br>
+
+        <input name="std_drying_time_hr" placeholder="Drying Time (hrs)" required><br>
+
+        <input name="hourly_min" placeholder="Hourly Consumption Min" required>
+        <input name="hourly_max" placeholder="Hourly Consumption Max" required><br>
+
+        <label>Hygroscopic:</label>
+        <select name="hygroscopic">
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+        </select><br><br>
+
+        <button type="submit">Get Recommended Model</button>
+    </form>
+
+    {% if prediction %}
+    <h3>✅ Recommended Shini Model: {{ prediction }}</h3>
+    {% endif %}
+
+</body>
+
+</html>

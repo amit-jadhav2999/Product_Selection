@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dryer Model Data</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        /* Overlay */
+        #overlay {
+            position: fixed;
+            display: none;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 998;
+        }
+
+        /* Sidebar Form */
+        .sidebar {
+            position: fixed;
+            left: -400px; /* hidden by default */
+            top: 0;
+            width: 400px;
+            height: 100%;
+            background: #f2f2f2;
+            padding: 20px;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.3);
+            overflow-y: auto;
+            z-index: 999;
+            transition: left 0.3s;
+        }
+        .sidebar.active {
+            left: 0;
+        }
+
+        /* Main Content */
+        .content {
+            padding: 20px;
+            margin-left: 0;
+            transition: margin-left 0.3s;
+        }
+
+        /* Table */
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 13px;
+            overflow-x: auto;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 6px;
+            text-align: center;
+        }
+        th {
+            background-color: #e0e0e0;
+        }
+
+        /* Form inside sidebar */
+        .form-group {
+            margin-bottom: 8px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 4px;
+            margin-bottom: 4px;
+        }
+
+        button {
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Dryer Model Dataset</h2>
+
+<!-- Overlay -->
+<div id="overlay" onclick="closeForm()"></div>
+
+<!-- Sidebar Form -->
+<div class="sidebar" id="addForm">
+    <h3>Add Product</h3>
+    <form method="post">
+        <div class="form-group"><input name="product_series" placeholder="Product Series" required></div>
+        <div class="form-group"><input name="model_name" placeholder="Model Name" required></div>
+        <div class="form-group"><input name="material_type" placeholder="Material Type" required></div>
+        <div class="form-group"><input name="max_drying_capacity_kg_hr" placeholder="Max Capacity"></div>
+        <div class="form-group"><input name="min_drying_capacity_kg_hr" placeholder="Min Capacity"></div>
+        <div class="form-group"><input name="hopper_capacity_kg" placeholder="Hopper Capacity"></div>
+        <div class="form-group"><input name="hopper_volume_ltr" placeholder="Hopper Volume"></div>
+        <div class="form-group"><input name="bulk_density_min" placeholder="Bulk Density Min"></div>
+        <div class="form-group"><input name="bulk_density_max" placeholder="Bulk Density Max"></div>
+        <div class="form-group"><input name="drying_temp_min_c" placeholder="Drying Temp Min"></div>
+        <div class="form-group"><input name="drying_temp_max_c" placeholder="Drying Temp Max"></div>
+        <div class="form-group"><input name="std_drying_time_hr" placeholder="Std Drying Time"></div>
+        <div class="form-group"><input name="airflow_m3_hr" placeholder="Airflow"></div>
+        <div class="form-group"><input name="heater_power_kw" placeholder="Heater Power"></div>
+        <div class="form-group"><input name="suitable_hourly_consumption_min" placeholder="Hourly Min"></div>
+        <div class="form-group"><input name="suitable_hourly_consumption_max" placeholder="Hourly Max"></div>
+        <div class="form-group"><input name="moisture_removal_rate" placeholder="Moisture Removal"></div>
+        <div class="form-group"><input name="hygroscopic" placeholder="True / False"></div>
+        <div class="form-group"><input name="application_notes" placeholder="Application Notes"></div>
+        <div class="form-group"><input name="recommended_model" placeholder="Recommended Model"></div>
+        <button type="submit">Save Product</button>
+        <button type="button" onclick="closeForm()">Close</button>
+    </form>
+</div>
+
+<!-- Main Content -->
+<div class="content" id="mainContent">
+    <!-- FILTER FORM -->
+    <form method="get" style="margin-bottom: 15px;">
+        Material Type:
+        <select name="material_type">
+            <option value="">All</option>
+            {% for m in materials %}
+                <option value="{{ m }}">{{ m }}</option>
+            {% endfor %}
+        </select>
+
+        Model Name:
+        <select name="model_name">
+            <option value="">All</option>
+            {% for m in models %}
+                <option value="{{ m }}">{{ m }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Filter</button>
+        <button type="button" onclick="openForm()">Add Product</button>
+    </form>
+
+    <!-- DATA TABLE -->
+    <div style="overflow-x:auto;">
+        <table>
+            <thead>
+                <tr>
+                    {% for key in tables[0].keys() %}
+                        <th>{{ key }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in tables %}
+                    <tr>
+                        {% for value in row.values() %}
+                            <td>{{ value }}</td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    function openForm() {
+        document.getElementById("addForm").classList.add("active");
+        document.getElementById("overlay").style.display = "block";
+    }
+
+    function closeForm() {
+        document.getElementById("addForm").classList.remove("active");
+        document.getElementById("overlay").style.display = "none";
+    }
+</script>
+
+</body>
+</html>
